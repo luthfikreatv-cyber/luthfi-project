@@ -6,6 +6,12 @@ Gemini free tier saja. Vertikal 9:16, target 60 detik, narasi Bahasa Indonesia, 
 
 **Video contoh:** [`example/terima-kasih-bunga-berhasil.mp4`](example/terima-kasih-bunga-berhasil.mp4)
 — 540×960, 10 fps, 60,2 detik, caption pop terbakar, soundtrack AAC.
+
+[![Preview video Terima Kasih Bunga — klik untuk menonton video penuh](example/preview.gif)](example/terima-kasih-bunga-berhasil.mp4)
+
+<video controls width="270" src="https://raw.githubusercontent.com/luthfikreatv-cyber/luthfi-project/main/projects/bang-animation-roblox-free/films/terima-kasih-bunga/example/terima-kasih-bunga-berhasil.mp4"></video>
+
+Klik GIF preview di atas untuk membuka video penuhnya.
 Ini video preview hasil render CPU (360×640 di-upscale, tanpa motion blur/toy-realism penuh),
 **bukan** render final 1080×1920 30 fps. Render final hanya dibuat setelah preview disetujui user.
 Video berhasil ini menggantikan versi gagal sebelumnya (yang prompt TTS-nya ikut terbaca);

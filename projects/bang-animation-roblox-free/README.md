@@ -74,6 +74,12 @@ narasi Bahasa Indonesia). Video contoh dan dokumentasi produksinya ada di
 [`films/terima-kasih-bunga/example/terima-kasih-bunga-berhasil.mp4`](films/terima-kasih-bunga/example/terima-kasih-bunga-berhasil.mp4)
 (preview 540×960, 10 fps; render final 1080×1920 setelah preview disetujui user).
 
+[![Preview video Terima Kasih Bunga — klik untuk menonton video penuh](films/terima-kasih-bunga/example/preview.gif)](films/terima-kasih-bunga/example/terima-kasih-bunga-berhasil.mp4)
+
+<video controls width="270" src="https://raw.githubusercontent.com/luthfikreatv-cyber/luthfi-project/main/projects/bang-animation-roblox-free/films/terima-kasih-bunga/example/terima-kasih-bunga-berhasil.mp4"></video>
+
+Klik GIF preview di atas untuk membuka video penuhnya.
+
 Catatan penting dari produksi film ini: Gemini 3.8 TTS membaca teks secara verbatim, jadi
 prompt/instruksi gaya tidak boleh ikut terkirim — narasi final film contoh ini digenerate
 **teks-saja tanpa prompt gaya apa pun** (setelah tes audio satu kalimat didengar dan disetujui

@@ -32,7 +32,7 @@ terbesar di kota, dan setiap musim semi seluruh kota bersin bersamaan.
 | Peran | Model (free tier) | Catatan |
 |---|---|---|
 | Script | Muse + `gemini-3.5-flash-lite` (tes jalur) | Script final 133 kata disetujui user |
-| Narasi (TTS) | `gemini-3.8-flash-tts`, suara Puck | 51,28 detik; di mix tempo 0,856 + pitch +4 semitone agar film ±60 detik dan terdengar narator anak |
+| Narasi (TTS) | `gemini-3.8-flash-tts`, suara Puck | 57,26 detik, digenerate teks-saja tanpa prompt gaya; di mix tempo 0,9559 + pitch +4 semitone agar film ±60 detik dan terdengar narator anak |
 | Transkripsi | `gemini-transcribe-1` | Untuk verifikasi isi audio; timing kata masih estimasi (lihat catatan) |
 | Gambar/tekstur | — (digambar di kode) | Model gambar berbayar dikeluarkan dari alur |
 | Musik/SFX | Sintetis (numpy) | 37 SFX, master −14 LUFS / −1,5 dBTP |
@@ -46,10 +46,12 @@ Penyebabnya: helper TTS menambahkan instruksi gaya di depan teks narasi, padahal
 Cara mencegahnya (sudah diterapkan di helper dan script project):
 
 - Teks yang dikirim ke TTS **hanya** kata-kata yang harus diucapkan, tanpa prompt/instruksi apa pun.
-- Gaya penyampaian (ceria, cepat, dsb.) dikirim terpisah sebagai anotasi `speech_metadata`
-  lewat Interactions API (`POST /v1beta/interactions`), sesuai
-  [dokumentasi resmi Gemini TTS](https://aistudio.google.com/docs/speech-generation).
-  Tidak ada jalur `systemInstruction` untuk gaya di Gemini 3.8 TTS.
+- **Narasi final film ini digenerate teks-saja, tanpa prompt/anotasi gaya apa pun.**
+  Setelah user masih mendengar prompt di preview perbaikan pertama, dibuat tes audio satu kalimat
+  ("Di kota ini, setiap kali kamu bilang terima kasih, bunga tumbuh di depan rumahmu.", 4,9 detik,
+  tanpa `--style`) yang didengar dan disetujui bersih oleh user pada 2026-12-24; narasi penuh lalu
+  digenerate ulang dengan cara yang sama persis. Anotasi `speech_metadata` tidak dipakai lagi
+  untuk film ini agar tidak ada risiko prompt masuk ke audio render.
 - Setelah generate, **verifikasi audio dengan transkripsi** sebelum di-mix/render: transkrip harus
   mulai dari kata pertama script. Narasi film ini terverifikasi mulai dengan
   *"Di kota ini, setiap kali kamu bilang terima kasih, bunga tumbuh di depan rumahmu…"*

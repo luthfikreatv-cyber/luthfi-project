@@ -1,0 +1,95 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Word,Bangers,160,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,9,4,5,40,40,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.67,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}DI KOTA INI
+Dialogue: 0,0:00:00.67,0:00:01.63,Word,,0,0,0,,{\move(540,1207.2,540,1194.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}SETIAP
+Dialogue: 0,0:00:00.67,0:00:01.63,Word,,0,0,0,,{\move(540,1272.8,540,1285.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}KALI KAMU
+Dialogue: 0,0:00:01.63,0:00:02.75,Word,,0,0,0,,{\move(540,1207.2,540,1194.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}BILANG
+Dialogue: 0,0:00:01.63,0:00:02.75,Word,,0,0,0,,{\move(540,1272.8,540,1285.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}{\c&H0000E1FF&}TERIMA{\c&H00FFFFFF&} {\c&H0000E1FF&}KASIH{\c&H00FFFFFF&}
+Dialogue: 0,0:00:02.75,0:00:04.04,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}{\c&H0000E1FF&}BUNGA{\c&H00FFFFFF&} TUMBUH DI
+Dialogue: 0,0:00:04.04,0:00:04.83,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}DEPAN RUMAHMU
+Dialogue: 0,0:00:04.83,0:00:06.62,Word,,0,0,0,,{\move(540,1207.2,540,1194.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}RUMAH PALING
+Dialogue: 0,0:00:04.83,0:00:06.62,Word,,0,0,0,,{\move(540,1272.8,540,1285.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}BERBUNGA
+Dialogue: 0,0:00:06.62,0:00:08.02,Word,,0,0,0,,{\move(540,1207.2,540,1194.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}RUMAH ORANG
+Dialogue: 0,0:00:06.62,0:00:08.02,Word,,0,0,0,,{\move(540,1272.8,540,1285.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}PALING
+Dialogue: 0,0:00:08.02,0:00:08.36,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}SOPAN
+Dialogue: 0,0:00:08.36,0:00:10.13,Word,,0,0,0,,{\move(540,1207.2,540,1194.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}KECUALI
+Dialogue: 0,0:00:08.36,0:00:10.13,Word,,0,0,0,,{\move(540,1272.8,540,1285.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}HALAMAN PAK
+Dialogue: 0,0:00:10.13,0:00:10.86,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}TUA DI UJUNG
+Dialogue: 0,0:00:10.86,0:00:11.20,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}JALAN
+Dialogue: 0,0:00:11.20,0:00:11.64,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}{\c&H0000E1FF&}GERSANG{\c&H00FFFFFF&}
+Dialogue: 0,0:00:11.64,0:00:12.42,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}KOSONG
+Dialogue: 0,0:00:12.42,0:00:13.98,Word,,0,0,0,,{\move(540,1207.2,540,1194.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}SEMUA ORANG
+Dialogue: 0,0:00:12.42,0:00:13.98,Word,,0,0,0,,{\move(540,1272.8,540,1285.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}BILANG
+Dialogue: 0,0:00:13.98,0:00:15.51,Word,,0,0,0,,{\move(540,1207.2,540,1194.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}DIA ORANG
+Dialogue: 0,0:00:13.98,0:00:15.51,Word,,0,0,0,,{\move(540,1272.8,540,1285.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}PALING
+Dialogue: 0,0:00:15.51,0:00:16.52,Word,,0,0,0,,{\move(540,1207.2,540,1194.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}TIDAK TAHU
+Dialogue: 0,0:00:15.51,0:00:16.52,Word,,0,0,0,,{\move(540,1272.8,540,1285.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}{\c&H0000E1FF&}TERIMA{\c&H00FFFFFF&}
+Dialogue: 0,0:00:16.52,0:00:16.86,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}{\c&H0000E1FF&}KASIH{\c&H00FFFFFF&}
+Dialogue: 0,0:00:16.86,0:00:17.53,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}SUATU MALAM
+Dialogue: 0,0:00:17.53,0:00:19.02,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}AKU TIDAK BISA
+Dialogue: 0,0:00:19.02,0:00:19.73,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}TIDUR
+Dialogue: 0,0:00:19.73,0:00:21.42,Word,,0,0,0,,{\move(540,1207.2,540,1194.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}LALU
+Dialogue: 0,0:00:19.73,0:00:21.42,Word,,0,0,0,,{\move(540,1272.8,540,1285.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}KULIHAT PAK
+Dialogue: 0,0:00:21.42,0:00:22.54,Word,,0,0,0,,{\move(540,1207.2,540,1194.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}TUA
+Dialogue: 0,0:00:21.42,0:00:22.54,Word,,0,0,0,,{\move(540,1272.8,540,1285.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}MENGENDAP-ENDAP
+Dialogue: 0,0:00:22.54,0:00:24.04,Word,,0,0,0,,{\move(540,1207.2,540,1194.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}MEMBAWA
+Dialogue: 0,0:00:22.54,0:00:24.04,Word,,0,0,0,,{\move(540,1272.8,540,1285.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}{\c&H0000E1FF&}SEKOP{\c&H00FFFFFF&} DAN
+Dialogue: 0,0:00:24.04,0:00:24.88,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}SEKARUNG {\c&H0000E1FF&}BIBIT{\c&H00FFFFFF&}
+Dialogue: 0,0:00:24.88,0:00:26.18,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}TERNYATA
+Dialogue: 0,0:00:26.18,0:00:27.43,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}{\c&H0000E1FF&}BUNGA{\c&H00FFFFFF&} ITU TIDAK
+Dialogue: 0,0:00:27.43,0:00:28.67,Word,,0,0,0,,{\move(540,1207.2,540,1194.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}PERNAH TUMBUH
+Dialogue: 0,0:00:27.43,0:00:28.67,Word,,0,0,0,,{\move(540,1272.8,540,1285.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}SENDIRI
+Dialogue: 0,0:00:28.67,0:00:29.97,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}SETIAP MALAM
+Dialogue: 0,0:00:29.97,0:00:31.04,Word,,0,0,0,,{\move(540,1207.2,540,1194.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}PAK TUA
+Dialogue: 0,0:00:29.97,0:00:31.04,Word,,0,0,0,,{\move(540,1272.8,540,1285.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}MENANAMNYA
+Dialogue: 0,0:00:31.04,0:00:31.88,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}DI DEPAN RUMAH
+Dialogue: 0,0:00:31.88,0:00:32.72,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}SIAPA PUN YANG
+Dialogue: 0,0:00:32.72,0:00:33.73,Word,,0,0,0,,{\move(540,1207.2,540,1194.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}DIA DENGAR
+Dialogue: 0,0:00:32.72,0:00:33.73,Word,,0,0,0,,{\move(540,1272.8,540,1285.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}BILANG
+Dialogue: 0,0:00:33.73,0:00:34.74,Word,,0,0,0,,{\move(540,1207.2,540,1194.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}{\c&H0000E1FF&}TERIMA{\c&H00FFFFFF&}
+Dialogue: 0,0:00:33.73,0:00:34.74,Word,,0,0,0,,{\move(540,1272.8,540,1285.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}{\c&H0000E1FF&}KASIH{\c&H00FFFFFF&} HARI
+Dialogue: 0,0:00:34.74,0:00:34.97,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}ITU
+Dialogue: 0,0:00:34.97,0:00:36.18,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}SATU {\c&H0000E1FF&}BUNGA{\c&H00FFFFFF&}
+Dialogue: 0,0:00:36.18,0:00:38.26,Word,,0,0,0,,{\move(540,1207.2,540,1194.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}SATU {\c&H0000E1FF&}TERIMA{\c&H00FFFFFF&}
+Dialogue: 0,0:00:36.18,0:00:38.26,Word,,0,0,0,,{\move(540,1272.8,540,1285.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}{\c&H0000E1FF&}KASIH{\c&H00FFFFFF&}
+Dialogue: 0,0:00:38.26,0:00:39.11,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}TAPI DIA TIDAK
+Dialogue: 0,0:00:39.11,0:00:40.28,Word,,0,0,0,,{\move(540,1207.2,540,1194.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}PERNAH
+Dialogue: 0,0:00:39.11,0:00:40.28,Word,,0,0,0,,{\move(540,1272.8,540,1285.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}MENANAM UNTUK
+Dialogue: 0,0:00:40.28,0:00:41.84,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}DIRINYA SENDIRI
+Dialogue: 0,0:00:41.84,0:00:42.79,Word,,0,0,0,,{\move(540,1207.2,540,1194.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}KARENA
+Dialogue: 0,0:00:41.84,0:00:42.79,Word,,0,0,0,,{\move(540,1272.8,540,1285.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}TIDAK ADA
+Dialogue: 0,0:00:42.79,0:00:45.24,Word,,0,0,0,,{\move(540,1207.2,540,1194.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}YANG PERNAH
+Dialogue: 0,0:00:42.79,0:00:45.24,Word,,0,0,0,,{\move(540,1272.8,540,1285.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}BERTERIMA
+Dialogue: 0,0:00:45.24,0:00:46.45,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}{\c&H0000E1FF&}KASIH{\c&H00FFFFFF&} KEPADANYA
+Dialogue: 0,0:00:46.45,0:00:46.95,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}BESOKNYA
+Dialogue: 0,0:00:46.95,0:00:48.80,Word,,0,0,0,,{\move(540,1207.2,540,1194.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}SELURUH KOTA
+Dialogue: 0,0:00:46.95,0:00:48.80,Word,,0,0,0,,{\move(540,1272.8,540,1285.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}MENGANTRE
+Dialogue: 0,0:00:48.80,0:00:49.81,Word,,0,0,0,,{\move(540,1207.2,540,1194.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}DI DEPAN
+Dialogue: 0,0:00:48.80,0:00:49.81,Word,,0,0,0,,{\move(540,1272.8,540,1285.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}RUMAHNYA
+Dialogue: 0,0:00:49.81,0:00:50.80,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}{\c&H0000E1FF&}TERIMA{\c&H00FFFFFF&} {\c&H0000E1FF&}KASIH{\c&H00FFFFFF&}
+Dialogue: 0,0:00:50.80,0:00:51.25,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}PAK TUA
+Dialogue: 0,0:00:51.25,0:00:52.44,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}{\c&H0000E1FF&}TERIMA{\c&H00FFFFFF&} {\c&H0000E1FF&}KASIH{\c&H00FFFFFF&}
+Dialogue: 0,0:00:52.44,0:00:53.17,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}{\c&H0000E1FF&}TERIMA{\c&H00FFFFFF&} {\c&H0000E1FF&}KASIH{\c&H00FFFFFF&}
+Dialogue: 0,0:00:53.17,0:00:55.30,Word,,0,0,0,,{\move(540,1207.2,540,1194.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}SEKARANG
+Dialogue: 0,0:00:53.17,0:00:55.30,Word,,0,0,0,,{\move(540,1272.8,540,1285.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}HALAMANNYA JADI
+Dialogue: 0,0:00:55.30,0:00:56.31,Word,,0,0,0,,{\move(540,1207.2,540,1194.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}{\c&H0000E1FF&}TAMAN{\c&H00FFFFFF&}
+Dialogue: 0,0:00:55.30,0:00:56.31,Word,,0,0,0,,{\move(540,1272.8,540,1285.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}TERBESAR DI
+Dialogue: 0,0:00:56.31,0:00:56.59,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}KOTA
+Dialogue: 0,0:00:56.59,0:00:57.54,Word,,0,0,0,,{\move(540,1207.2,540,1194.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}DAN SETIAP
+Dialogue: 0,0:00:56.59,0:00:57.54,Word,,0,0,0,,{\move(540,1272.8,540,1285.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}MUSIM
+Dialogue: 0,0:00:57.54,0:00:57.82,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}SEMI
+Dialogue: 0,0:00:57.82,0:00:58.95,Word,,0,0,0,,{\move(540,1207.2,540,1194.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}SELURUH
+Dialogue: 0,0:00:57.82,0:00:58.95,Word,,0,0,0,,{\move(540,1272.8,540,1285.5,0,50)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}KOTA {\c&H0000E1FF&}BERSIN{\c&H00FFFFFF&}
+Dialogue: 0,0:00:58.95,0:00:59.51,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}BERSAMAAN
+Dialogue: 0,0:00:59.51,0:01:00.80,Word,,0,0,0,,{\pos(540,1240)\fscx72\fscy72\t(0,70,\fscx112\fscy112)\t(70,140,\fscx100\fscy100)}{\c&H0000E1FF&}HACHOO{\c&H00FFFFFF&}

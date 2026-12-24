@@ -75,9 +75,10 @@ narasi Bahasa Indonesia). Video contoh dan dokumentasi produksinya ada di
 (preview 540×960, 10 fps; render final 1080×1920 setelah preview disetujui user).
 
 Catatan penting dari produksi film ini: Gemini 3.8 TTS membaca teks secara verbatim, jadi
-instruksi gaya tidak boleh ditulis di dalam teks narasi — gaya dikirim terpisah sebagai anotasi
-`speech_metadata`, dan audio hasil generate diverifikasi dengan transkripsi sebelum di-render.
-Detailnya di README film tersebut.
+prompt/instruksi gaya tidak boleh ikut terkirim — narasi final film contoh ini digenerate
+**teks-saja tanpa prompt gaya apa pun** (setelah tes audio satu kalimat didengar dan disetujui
+bersih oleh user pada 2026-12-24), dan audio hasil generate diverifikasi dengan transkripsi
+sebelum di-render. Detailnya di README film tersebut.
 
 ## Struktur
 

@@ -18,7 +18,7 @@ export function createCinematic(E, o = {}) {
   const T = THREE, { scene, renderer, composer, W, H } = E;
   const V = {
     dof: num('dof', o.dof ?? 1), aperture: num('aperture', o.aperture ?? 0.00032), maxblur: num('maxblur', o.maxblur ?? 0.0085),
-    env: num('env', o.env ?? 0.45), relief: num('relief', o.relief ?? 1.0), plastic: num('plastic', o.plastic ?? 0.42),
+    env: num('env', o.env ?? 0.55), relief: num('relief', o.relief ?? 1.35), plastic: num('plastic', o.plastic ?? 0.42),
     fog: num('fog', o.fog ?? 0.005),
   };
 
@@ -128,7 +128,7 @@ export function createCinematic(E, o = {}) {
         const n = new T.CanvasTexture(c);
         n.wrapS = n.wrapT = T.RepeatWrapping; n.repeat.copy(map.repeat); n.offset.copy(map.offset); n.colorSpace = T.NoColorSpace;
         n.anisotropy = map.anisotropy;
-        mat.normalMap = n; mat.normalScale.set(1.4, 1.4); mat.needsUpdate = true; reliefCount++;
+        mat.normalMap = n; mat.normalScale.set(1.9, 1.9); mat.needsUpdate = true; reliefCount++;
       }
     }
   });

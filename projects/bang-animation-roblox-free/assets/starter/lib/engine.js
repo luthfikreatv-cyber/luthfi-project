@@ -77,7 +77,7 @@ export function createEngine(o = {}) {
   manager.onLoad = () => { finished = true; };
   const cache = new Map();
   // unique: true gives a texture of its own (needed when offset/repeat change per object, e.g. face stickers).
-  function texture(src, { repeat = false, anisotropy = 8, unique = false } = {}) {
+  function texture(src, { repeat = false, anisotropy = 16, unique = false } = {}) {
     const slot = repeat ? 'r' : 'c';
     const ck = unique ? {} : cache.get(src) || {};
     if (ck[slot]) return ck[slot];
@@ -124,15 +124,17 @@ export function createEngine(o = {}) {
   };
 
   // ---------------------------------------------------------------- post-processing
-  const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
+  const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: num('msaa', 4) });
   const composer = new EffectComposer(renderer, rt);
   composer.setPixelRatio(1);
   composer.setSize(W, H);
   composer.addPass(new RenderPass(scene, camera));
-  const gtao = new GTAOPass(scene, camera, W, H);
-  gtao.updateGtaoMaterial({ radius: L.aor, distanceExponent: 1, thickness: 1, scale: 1, samples: 16 });
-  gtao.blendIntensity = L.ao;
-  composer.addPass(gtao);
+  if (L.ao > 0) {   // ao=0 skips the GTAO pass entirely (big CPU-render saving)
+    const gtao = new GTAOPass(scene, camera, W, H);
+    gtao.updateGtaoMaterial({ radius: L.aor, distanceExponent: 1, thickness: 1, scale: 1, samples: num('aos', 16) });
+    gtao.blendIntensity = L.ao;
+    composer.addPass(gtao);
+  }
   composer.addPass(new OutputPass());
   composer.addPass(new ShaderPass({            // saturation + contrast in display space ("AgX Punchy")
     uniforms: { tDiffuse: { value: null }, sat: { value: L.sat }, con: { value: L.con } },
@@ -202,7 +204,8 @@ export function createEngine(o = {}) {
   // Renders frames a..b (inclusive) and POSTs each PNG to the frame server (serve.py writes frames/f_NNNN.png).
   async function exportFrames(a = first, b = last) {
     await ready;
-    for (let f = a; f <= b; f++) {
+    const step = Math.max(1, num('step', 1));   // step>1 exports every Nth frame (10 fps previews)
+    for (let f = a; f <= b; f += step) {
       const cv = drawBlurred(f);
       // Send the PNG as an ArrayBuffer, not a Blob: Blobs live outside the JS heap and pile up until Chrome's blob
       // store is full (a long export then fails around frame 250); ArrayBuffers are collected normally.

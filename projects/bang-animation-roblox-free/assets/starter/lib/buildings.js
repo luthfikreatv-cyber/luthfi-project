@@ -33,8 +33,8 @@ export function createBuildings(E) {
   function wallMat(walls, color) {
     if (walls === 'siding') return M('siding' + color, { map: CT.siding({ color }), tile: 0.55 });
     if (walls === 'brick') return M('brick' + color, { map: CT.bricks({ brick: color }), tile: 0.9 });
-    if (walls === 'stucco') return M('stucco' + color, { color, rough: 0.95 });
-    return plain(color, 0.85);
+    if (walls === 'stucco') return M('stucco' + color, { map: CT.stucco({ color }), tile: 0.8, rough: 0.95 });
+    return M('painted' + color, { map: CT.stucco({ color, seed: 57 }), tile: 0.65, rough: 0.85 });
   }
   function roofMat(look, color) {
     if (look === 'shingles') return M('shingle' + color, { map: CT.shingles({ color }), tile: 0.8 });
@@ -284,7 +284,7 @@ export function createBuildings(E) {
       blk(g, [0.26, 0.26, h * 0.5], [0, 0, h * 0.25], tm, 0.02);
       const balls = [[0, 0, h * 0.66, h * 0.3], [h * 0.14, h * 0.05, h * 0.55, h * 0.22], [-h * 0.13, -h * 0.04, h * 0.57, h * 0.22], [0.02, -h * 0.1, h * 0.8, h * 0.2]];
       for (const [x, y, z, rad] of balls) {
-        const m = new T.Mesh(new T.IcosahedronGeometry(rad, 0), plain(CT.shade(c, (r() - 0.5) * 0.2), 0.85)); m.position.set(x, y, z); m.rotation.set(r(), r(), r()); g.add(m);
+        const m = new T.Mesh(new T.IcosahedronGeometry(rad, 1), M('leafball' + c, { map: CT.leaf({ color: c }), tile: 1.6, rough: 0.9 })); m.position.set(x, y, z); m.rotation.set(r(), r(), r()); g.add(m);
         if (snow && z > h * 0.6) { const s = new T.Mesh(new T.IcosahedronGeometry(rad * 0.75, 0), snowM); s.position.set(x, y, z + rad * 0.4); s.scale.set(1, 1, 0.45); g.add(s); }
       }
     }
@@ -293,7 +293,7 @@ export function createBuildings(E) {
   function bush({ at = [0, 0, 0], r = 0.45, color = '#4C8A3E', flowers = null, snow = false, seed = 2 } = {}) {
     const g = group(at, 0, 'bush'), rr = CT.rng(seed);
     for (let k = 0; k < 3; k++) {
-      const m = new T.Mesh(new T.IcosahedronGeometry(r * (0.7 + rr() * 0.3), 0), plain(CT.shade(color, (rr() - 0.5) * 0.15), 0.85));
+      const m = new T.Mesh(new T.IcosahedronGeometry(r * (0.7 + rr() * 0.3), 1), M('bushleaf' + color, { map: CT.leaf({ color, seed: 66 }), tile: 2.2, rough: 0.9 }));
       m.position.set((k - 1) * r * 0.6, (rr() - 0.5) * r * 0.3, r * 0.6); m.scale.z = 0.8; m.rotation.set(rr(), rr(), rr()); g.add(m);
       if (snow) { const s = new T.Mesh(new T.IcosahedronGeometry(r * 0.55, 0), snowM); s.position.set((k - 1) * r * 0.6, 0, r * 1.05); s.scale.z = 0.4; g.add(s); }
       if (flowers) for (let f = 0; f < 3; f++) { const fm = new T.Mesh(new T.IcosahedronGeometry(0.06, 0), plain(flowers, 0.6));
@@ -303,7 +303,7 @@ export function createBuildings(E) {
   }
   function fence({ from = [0, 0], to = [3, 0], z = 0, h = 0.9, color = '#F4F1EA', kind = 'picket', gap = 0.18, snow = false } = {}) {
     const dx = to[0] - from[0], dy = to[1] - from[1], L = Math.hypot(dx, dy);
-    const g = group([(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, z], Math.atan2(dy, dx), 'fence'), m = plain(color, 0.7);
+    const g = group([(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, z], Math.atan2(dy, dx), 'fence'), m = M('fencewood' + color, { map: CT.woodPlanks({ light: color, dark: CT.shade(color, -0.18), gap: CT.shade(color, -0.4), rows: 6 }), tile: 1.1, rough: 0.8 });
     for (const z of kind === 'picket' ? [h * 0.3, h * 0.7] : [h * 0.35, h * 0.65, h * 0.95]) blk(g, [L, 0.05, 0.07], [0, 0.04, z], m, 0.005);
     if (kind === 'picket') for (let k = 0; k <= Math.floor(L / gap); k++) {
       const x = -L / 2 + k * gap;
@@ -408,7 +408,7 @@ export function createBuildings(E) {
   function pot({ at = [0, 0, 0], color = '#B5654A', flower = '#E2405F' } = {}) {
     const g = group(at, 0, 'pot');
     blk(g, [0.32, 0.32, 0.3], [0, 0, 0.15], plain(color, 0.8), 0.03);
-    const b = new T.Mesh(new T.IcosahedronGeometry(0.2, 0), plain('#4C8A3E', 0.85)); b.position.z = 0.4; g.add(b);
+    const b = new T.Mesh(new T.IcosahedronGeometry(0.2, 1), M('potleaf', { map: CT.leaf({ color: '#4C8A3E', seed: 67 }), tile: 2.4, rough: 0.9 })); b.position.z = 0.4; g.add(b);
     if (flower) for (let k = 0; k < 3; k++) { const f = new T.Mesh(new T.IcosahedronGeometry(0.06, 0), plain(flower, 0.6)); f.position.set(Math.cos(k * 2.1) * 0.12, Math.sin(k * 2.1) * 0.12 - 0.05, 0.5); g.add(f); }
     return finish(g);
   }

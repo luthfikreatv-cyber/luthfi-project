@@ -15,6 +15,7 @@ function mk(w, h) {
   return [c, c.getContext('2d')];
 }
 function rgb(hex) {
+  if (hex.startsWith('rgb')) return hex.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number);
   const h = hex.replace('#', '');
   return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
 }
@@ -60,6 +61,33 @@ function stroke(ctx, color, width, fn, dash) {
   ctx.restore();
 }
 function fill(ctx, color, fn) { ctx.fillStyle = color; ctx.beginPath(); fn(ctx); ctx.fill(); }
+// deterministic speckles/pits; drawn wrapped so tiled textures stay seamless
+function speckle(ctx, w, h, n, colors, seed, rMin = 1, rMax = 3, alpha = 0.25) {
+  const r = rng(seed);
+  for (let i = 0; i < n; i++) {
+    const px = r() * w, py = r() * h, rad = rMin + r() * (rMax - rMin);
+    ctx.globalAlpha = alpha * (0.5 + r() * 0.5);
+    ctx.fillStyle = colors[Math.floor(r() * colors.length)];
+    for (const dx of [-w, 0, w]) for (const dy of [-h, 0, h]) {
+      if (px + dx < -rad || px + dx > w + rad || py + dy < -rad || py + dy > h + rad) continue;
+      ctx.beginPath(); ctx.ellipse(px + dx, py + dy, rad, rad * (0.55 + r() * 0.5), r() * 3.14, 0, 7); ctx.fill();
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+function weave(ctx, w, h, step = 4, alpha = 0.045) {   // fine cloth weave over a fabric base
+  ctx.save();
+  ctx.lineWidth = 1;
+  for (let y = 0; y < h; y += step) {
+    ctx.strokeStyle = (y / step) % 2 ? `rgba(0,0,0,${alpha})` : `rgba(255,255,255,${alpha})`;
+    ctx.beginPath(); ctx.moveTo(0, y + 0.5); ctx.lineTo(w, y + 0.5); ctx.stroke();
+  }
+  for (let x = 0; x < w; x += step) {
+    ctx.strokeStyle = (x / step) % 2 ? `rgba(255,255,255,${alpha * 0.7})` : `rgba(0,0,0,${alpha * 0.7})`;
+    ctx.beginPath(); ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, h); ctx.stroke();
+  }
+  ctx.restore();
+}
 
 // ---------------------------------------------------------------- base fabric
 function fabric(ctx, w, h, color, seed, { folds = 6, wrinkles = 0, vig = 0.16, foldAlpha = 0.065 } = {}) {
@@ -74,8 +102,9 @@ function fabric(ctx, w, h, color, seed, { folds = 6, wrinkles = 0, vig = 0.16, f
     const y = r() * h, bh = h * (0.015 + r() * 0.03);
     band(ctx, 0, y - bh, 0, y + bh, w, h, r() < 0.6 ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.07)');
   }
+  weave(ctx, w, h, Math.max(3, Math.round(w / 256)));
   vignette(ctx, w, h, vig);
-  grain(ctx, w, h, 9, seed + 7);
+  grain(ctx, w, h, 11, seed + 7);
 }
 function ribbing(ctx, x, y, w, h, color, unit) {  // rib knit: hems, cuffs
   ctx.fillStyle = shade(color, -0.1);
@@ -431,7 +460,196 @@ export function bricks({ brick = '#9A4129', mortar = '#BBAE9E', size = 1024, row
     g.addColorStop(0, 'rgba(255,255,255,0.08)'); g.addColorStop(1, 'rgba(0,0,0,0.16)');
     x.fillStyle = g; x.fillRect(x0 + m / 2, y0 + m / 2, bw - m, bh - m);
   }
-  grain(x, size, size, 18, seed);
+  speckle(x, size, size, 2600, ['rgba(0,0,0,0.5)', 'rgba(255,235,210,0.55)', shade(brick, -0.35), shade(brick, 0.3)], seed + 5, 1, 4, 0.32);
+  grain(x, size, size, 20, seed);
+  return c;
+}
+
+// ---------------------------------------------------------------- ground and street surfaces (seamless)
+export function grass({ base = '#69B04C', dark = '#3F7A32', light = '#9BD86A', size = 1024, seed = 51 } = {}) {
+  const [c, x] = mk(size, size), r = rng(seed);
+  x.fillStyle = base; x.fillRect(0, 0, size, size);
+  for (let i = 0; i < 90; i++) {                       // soft mown patches
+    const px = r() * size, py = r() * size, rad = size * (0.05 + r() * 0.14);
+    const g = x.createRadialGradient(px, py, 0, px, py, rad);
+    const col = r() < 0.5 ? dark : light;
+    g.addColorStop(0, col + '55'); g.addColorStop(1, col + '00');
+    x.fillStyle = g;
+    for (const dx of [-size, 0, size]) for (const dy of [-size, 0, size]) { x.beginPath(); x.arc(px + dx, py + dy, rad, 0, 7); x.fill(); }
+  }
+  x.lineCap = 'round';
+  for (let i = 0; i < 9000; i++) {                     // individual blades, wrapped
+    const px = r() * size, py = r() * size, len = 7 + r() * 15, lean = (r() - 0.5) * 7;
+    x.strokeStyle = [dark, base, light, '#CDEB8A'][Math.floor(r() * 4)];
+    x.globalAlpha = 0.35 + r() * 0.5; x.lineWidth = 1 + r() * 1.6;
+    for (const dx of [-size, 0, size]) for (const dy of [-size, 0, size]) {
+      if (px + dx < -20 || px + dx > size + 20 || py + dy < -20 || py + dy > size + 20) continue;
+      x.beginPath(); x.moveTo(px + dx, py + dy);
+      x.quadraticCurveTo(px + dx + lean * 0.4, py + dy - len * 0.6, px + dx + lean, py + dy - len); x.stroke();
+    }
+  }
+  x.globalAlpha = 1;
+  speckle(x, size, size, 500, ['#2F5D28', '#D8F0A0'], seed + 9, 1, 2.5, 0.3);
+  grain(x, size, size, 7, seed);
+  return c;
+}
+export function drySoil({ base = '#B08A5A', dark = '#7A5A38', light = '#D3B183', size = 1024, seed = 52 } = {}) {
+  const [c, x] = mk(size, size), r = rng(seed);
+  x.fillStyle = base; x.fillRect(0, 0, size, size);
+  for (let i = 0; i < 70; i++) {
+    const px = r() * size, py = r() * size, rad = size * (0.04 + r() * 0.12);
+    const g = x.createRadialGradient(px, py, 0, px, py, rad);
+    const col = r() < 0.55 ? dark : light;
+    g.addColorStop(0, col + '66'); g.addColorStop(1, col + '00'); x.fillStyle = g;
+    for (const dx of [-size, 0, size]) for (const dy of [-size, 0, size]) { x.beginPath(); x.arc(px + dx, py + dy, rad, 0, 7); x.fill(); }
+  }
+  x.lineCap = 'round';                                  // cracks
+  for (let i = 0; i < 130; i++) {
+    let px = r() * size, py = r() * size, a = r() * 6.28;
+    x.strokeStyle = 'rgba(70,45,22,0.5)'; x.lineWidth = 1 + r() * 1.8;
+    for (const dx of [-size, 0, size]) for (const dy of [-size, 0, size]) {
+      let qx = px + dx, qy = py + dy, qa = a;
+      x.beginPath(); x.moveTo(qx, qy);
+      const rr = rng(seed * 1000 + i);
+      for (let k = 0; k < 5; k++) { qa += (rr() - 0.5) * 1.1; qx += Math.cos(qa) * (14 + rr() * 26); qy += Math.sin(qa) * (14 + rr() * 26); x.lineTo(qx, qy); }
+      x.stroke();
+    }
+  }
+  speckle(x, size, size, 4200, [dark, light, '#8A6A42', '#E8D2A8'], seed + 4, 1, 4.5, 0.4);
+  for (let i = 0; i < 260; i++) {                       // dry straw bits
+    const px = r() * size, py = r() * size, a = r() * 6.28, len = 8 + r() * 18;
+    x.strokeStyle = r() < 0.5 ? '#D9BE7E' : '#9A7A45'; x.globalAlpha = 0.5; x.lineWidth = 1.4;
+    x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(a) * len, py + Math.sin(a) * len); x.stroke();
+  }
+  x.globalAlpha = 1; grain(x, size, size, 12, seed);
+  return c;
+}
+export function asphalt({ base = '#5E6068', size = 1024, seed = 53 } = {}) {
+  const [c, x] = mk(size, size), r = rng(seed);
+  x.fillStyle = base; x.fillRect(0, 0, size, size);
+  for (let i = 0; i < 60; i++) {
+    const px = r() * size, py = r() * size, rad = size * (0.05 + r() * 0.16);
+    const g = x.createRadialGradient(px, py, 0, px, py, rad);
+    const col = r() < 0.5 ? '#3F4148' : '#7C7F88';
+    g.addColorStop(0, col + '55'); g.addColorStop(1, col + '00'); x.fillStyle = g;
+    for (const dx of [-size, 0, size]) for (const dy of [-size, 0, size]) { x.beginPath(); x.arc(px + dx, py + dy, rad, 0, 7); x.fill(); }
+  }
+  speckle(x, size, size, 9000, ['#2E3036', '#8E929C', '#C9CDD4', '#4A4D55'], seed + 6, 0.8, 2.8, 0.5);
+  x.lineCap = 'round';
+  for (let i = 0; i < 46; i++) {                        // hairline cracks
+    let px = r() * size, py = r() * size, a = r() * 6.28;
+    x.strokeStyle = 'rgba(25,26,30,0.45)'; x.lineWidth = 1.2;
+    x.beginPath(); x.moveTo(px, py);
+    for (let k = 0; k < 6; k++) { a += (r() - 0.5) * 0.9; px += Math.cos(a) * (18 + r() * 34); py += Math.sin(a) * (18 + r() * 34); x.lineTo(px, py); }
+    x.stroke();
+  }
+  grain(x, size, size, 10, seed);
+  return c;
+}
+export function paving({ base = '#D8CDBA', grout = '#A99B83', size = 1024, n = 4, seed = 54 } = {}) {
+  const [c, x] = mk(size, size), r = rng(seed), s = size / n;
+  x.fillStyle = grout; x.fillRect(0, 0, size, size);
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const x0 = i * s + 5, y0 = j * s + 5, t = s - 10;
+    x.fillStyle = shade(base, (r() - 0.5) * 0.1);
+    x.beginPath(); x.roundRect(x0, y0, t, t, 14); x.fill();
+    const g = x.createLinearGradient(x0, y0, x0 + t, y0 + t);
+    g.addColorStop(0, 'rgba(255,255,255,0.20)'); g.addColorStop(0.5, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(90,70,40,0.16)');
+    x.fillStyle = g; x.beginPath(); x.roundRect(x0, y0, t, t, 14); x.fill();
+    x.strokeStyle = 'rgba(80,64,40,0.28)'; x.lineWidth = 3;
+    x.beginPath(); x.roundRect(x0 + 3, y0 + 3, t - 6, t - 6, 12); x.stroke();
+  }
+  speckle(x, size, size, 5200, ['#8A7A5E', '#F4EBD8', '#B7A888'], seed + 8, 0.8, 3, 0.35);
+  grain(x, size, size, 9, seed);
+  return c;
+}
+export function stucco({ color = '#C9B8A6', size = 1024, seed = 55 } = {}) {
+  const [c, x] = mk(size, size), r = rng(seed);
+  x.fillStyle = color; x.fillRect(0, 0, size, size);
+  for (let i = 0; i < 110; i++) {                       // trowel sweeps
+    const px = r() * size, py = r() * size, rad = size * (0.05 + r() * 0.13);
+    const g = x.createRadialGradient(px, py, rad * 0.2, px, py, rad);
+    const col = r() < 0.5 ? shade(color, -0.13) : shade(color, 0.13);
+    g.addColorStop(0, col.replace('rgb(', 'rgba(').replace(')', ',0.53)'));
+    g.addColorStop(1, col.replace('rgb(', 'rgba(').replace(')', ',0)')); x.fillStyle = g;
+    for (const dx of [-size, 0, size]) for (const dy of [-size, 0, size]) { x.beginPath(); x.arc(px + dx, py + dy, rad, 0, 7); x.fill(); }
+  }
+  speckle(x, size, size, 7000, [shade(color, -0.3), shade(color, 0.35), 'rgba(90,70,50,0.6)'], seed + 3, 0.8, 2.6, 0.3);
+  grain(x, size, size, 13, seed);
+  return c;
+}
+// small organic / prop surfaces
+export function petal({ color = '#FF6B9D', size = 512, seed = 61 } = {}) {
+  const [c, x] = mk(size, size), r = rng(seed);
+  const g = x.createLinearGradient(0, size, 0, 0);
+  g.addColorStop(0, shade(color, -0.28)); g.addColorStop(0.45, color); g.addColorStop(1, shade(color, 0.3));
+  x.fillStyle = g; x.fillRect(0, 0, size, size);
+  x.lineCap = 'round';
+  for (let i = -8; i <= 8; i++) {                       // veins fanning from the base
+    x.strokeStyle = i === 0 ? 'rgba(255,255,255,0.5)' : 'rgba(120,20,60,0.22)';
+    x.lineWidth = i === 0 ? 5 : 2.4;
+    x.beginPath(); x.moveTo(size / 2, size);
+    x.quadraticCurveTo(size / 2 + i * size * 0.035, size * 0.5, size / 2 + i * size * 0.075, size * 0.04);
+    x.stroke();
+  }
+  speckle(x, size, size, 700, ['rgba(255,255,255,0.7)', shade(color, -0.35)], seed + 2, 1, 3, 0.25);
+  grain(x, size, size, 6, seed);
+  return c;
+}
+export function leaf({ color = '#57A64B', size = 512, seed = 62 } = {}) {
+  const [c, x] = mk(size, size), r = rng(seed);
+  const g = x.createLinearGradient(0, size, 0, 0);
+  g.addColorStop(0, shade(color, -0.3)); g.addColorStop(0.5, color); g.addColorStop(1, shade(color, 0.22));
+  x.fillStyle = g; x.fillRect(0, 0, size, size);
+  x.lineCap = 'round';
+  stroke(x, 'rgba(235,255,220,0.65)', 7, (p) => { p.moveTo(size / 2, size); p.lineTo(size / 2, 0); });
+  for (let i = 0; i < 11; i++) for (const sd of [-1, 1]) {
+    const y0 = size * (0.08 + i * 0.085);
+    stroke(x, 'rgba(30,80,30,0.4)', 3, (p) => { p.moveTo(size / 2, y0); p.quadraticCurveTo(size / 2 + sd * size * 0.22, y0 - size * 0.05, size / 2 + sd * size * 0.46, y0 - size * 0.14); });
+  }
+  speckle(x, size, size, 900, [shade(color, -0.35), shade(color, 0.4)], seed + 1, 1, 3, 0.28);
+  grain(x, size, size, 7, seed);
+  return c;
+}
+export function flowerCenter({ color = '#FFB703', size = 512, seed = 63 } = {}) {
+  const [c, x] = mk(size, size), r = rng(seed);
+  x.fillStyle = shade(color, -0.12); x.fillRect(0, 0, size, size);
+  for (let i = 0; i < 2600; i++) {                      // pollen dots
+    const px = r() * size, py = r() * size, rad = 2 + r() * 5;
+    x.fillStyle = [color, shade(color, 0.35), shade(color, -0.35), '#FFE08A'][Math.floor(r() * 4)];
+    x.globalAlpha = 0.55 + r() * 0.45;
+    x.beginPath(); x.arc(px, py, rad, 0, 7); x.fill();
+    x.fillStyle = 'rgba(255,255,255,0.55)';
+    x.beginPath(); x.arc(px - rad * 0.3, py - rad * 0.3, rad * 0.32, 0, 7); x.fill();
+  }
+  x.globalAlpha = 1; grain(x, size, size, 8, seed);
+  return c;
+}
+export function straw({ color = '#D9B36A', size = 512, seed = 64 } = {}) {
+  const [c, x] = mk(size, size), r = rng(seed);
+  x.fillStyle = shade(color, -0.08); x.fillRect(0, 0, size, size);
+  for (let ring = 0; ring < 16; ring++) {               // woven concentric bands
+    x.strokeStyle = ring % 2 ? shade(color, -0.22) : shade(color, 0.18);
+    x.lineWidth = size / 34;
+    x.beginPath(); x.arc(size / 2, size / 2, (ring + 0.5) * size / 32, 0, 7); x.stroke();
+  }
+  x.lineCap = 'round';
+  for (let i = 0; i < 2400; i++) {
+    const a = r() * 6.28, rad = r() * size * 0.52, px = size / 2 + Math.cos(a) * rad, py = size / 2 + Math.sin(a) * rad;
+    x.strokeStyle = r() < 0.5 ? shade(color, -0.3) : shade(color, 0.35);
+    x.globalAlpha = 0.35; x.lineWidth = 1.6;
+    x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(a + 1.57) * 14, py + Math.sin(a + 1.57) * 14); x.stroke();
+  }
+  x.globalAlpha = 1; grain(x, size, size, 8, seed);
+  return c;
+}
+export function burlap({ color = '#B99B6B', size = 512, seed = 65 } = {}) {
+  const [c, x] = mk(size, size);
+  x.fillStyle = color; x.fillRect(0, 0, size, size);
+  weave(x, size, size, 7, 0.16);
+  speckle(x, size, size, 1800, [shade(color, -0.35), shade(color, 0.3)], seed, 1, 3.4, 0.35);
+  stroke(x, shade(color, -0.45), 5, (p) => { p.moveTo(0, size * 0.16); p.lineTo(size, size * 0.16); }, [18, 12]);
+  grain(x, size, size, 12, seed);
   return c;
 }
 
@@ -446,6 +664,20 @@ export function siding({ color = '#E9D6B4', rows = 14, size = 1024, seed = 36 } 
     g.addColorStop(0, 'rgba(255,255,255,0.10)'); g.addColorStop(0.75, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.22)');
     x.fillStyle = g; x.fillRect(0, y0, size, bh);
     x.fillStyle = 'rgba(0,0,0,0.28)'; x.fillRect(0, y0 + bh - size * 0.004, size, size * 0.004);
+    x.lineCap = 'round';
+    for (let k = 0; k < 26; k++) {                      // wood grain streaks along the board
+      const gy = y0 + r() * bh, gx = r() * size, len = size * (0.08 + r() * 0.3);
+      x.strokeStyle = r() < 0.55 ? 'rgba(90,60,30,0.16)' : 'rgba(255,255,255,0.16)';
+      x.lineWidth = 1 + r() * 1.6;
+      for (const dx of [-size, 0, size]) { x.beginPath(); x.moveTo(gx + dx, gy);
+        x.quadraticCurveTo(gx + dx + len / 2, gy + (r() - 0.5) * 5, gx + dx + len, gy + (r() - 0.5) * 4); x.stroke(); }
+    }
+    for (const nx of [0.06, 0.5, 0.94]) {               // nail heads
+      x.fillStyle = 'rgba(60,50,40,0.55)';
+      x.beginPath(); x.arc(nx * size, y0 + bh * 0.72, 3.2, 0, 7); x.fill();
+      x.fillStyle = 'rgba(255,255,255,0.5)';
+      x.beginPath(); x.arc(nx * size - 1, y0 + bh * 0.72 - 1, 1.2, 0, 7); x.fill();
+    }
   }
   grain(x, size, size, 10, seed);
   return c;
@@ -461,6 +693,7 @@ export function shingles({ color = '#5B6B7A', rows = 12, cols = 8, size = 1024, 
     x.fillRect(x0 + 2, y0, bw - 4, bh - 3);
     x.fillStyle = 'rgba(0,0,0,0.25)'; x.fillRect(x0 + 2, y0 + bh - 7, bw - 4, 4);
   }
+  speckle(x, size, size, 8000, [shade(color, -0.4), shade(color, 0.4), 'rgba(255,255,255,0.6)'], seed + 7, 0.8, 2.6, 0.4);
   grain(x, size, size, 14, seed);
   return c;
 }
@@ -474,6 +707,8 @@ export function roofTiles({ color = '#C4622D', rows = 10, cols = 9, size = 1024,
     g.addColorStop(0, shade(color, tone - 0.25)); g.addColorStop(0.45, shade(color, tone + 0.18)); g.addColorStop(1, shade(color, tone - 0.3));
     x.fillStyle = g; x.beginPath(); x.roundRect(x0 + 3, y0, bw - 6, bh - 2, [0, 0, bw / 2.2, bw / 2.2]); x.fill();
   }
+  for (let j = 0; j < rows; j++) { x.fillStyle = 'rgba(60,25,10,0.28)'; x.fillRect(0, (j + 1) * bh - 6, size, 5); }
+  speckle(x, size, size, 5200, [shade(color, -0.4), shade(color, 0.4), 'rgba(255,240,220,0.55)'], seed + 7, 0.8, 3, 0.32);
   grain(x, size, size, 12, seed);
   return c;
 }
@@ -522,8 +757,27 @@ export function sign({ number = '1', text = 'NO RUNNING', icon = 'run', ban = tr
     x.beginPath(); x.moveTo(-R * 0.72, -R * 0.72); x.lineTo(R * 0.72, R * 0.72); x.stroke();
   }
   x.restore();
+  if (icon === 'none') {                                  // flower pictogram fills the poster
+    x.save(); x.translate(cx, cy);
+    x.strokeStyle = '#3E8E3E'; x.lineWidth = R * 0.13; x.lineCap = 'round';
+    x.beginPath(); x.moveTo(0, R * 0.95); x.quadraticCurveTo(R * 0.08, R * 0.35, 0, -R * 0.05); x.stroke();
+    fill(x, '#57A64B', (p) => p.ellipse(-R * 0.3, R * 0.45, R * 0.34, R * 0.16, -0.5, 0, 7));
+    fill(x, '#57A64B', (p) => p.ellipse(R * 0.3, R * 0.62, R * 0.34, R * 0.16, 0.5, 0, 7));
+    for (let i = 0; i < 8; i++) {
+      const a = i / 8 * Math.PI * 2;
+      fill(x, i % 2 ? '#FF8C42' : '#FF6B9D', (p) => p.ellipse(Math.cos(a) * R * 0.42, -R * 0.32 + Math.sin(a) * R * 0.42, R * 0.3, R * 0.19, a, 0, 7));
+    }
+    fill(x, '#FFB703', (p) => p.arc(0, -R * 0.32, R * 0.3, 0, 7));
+    fill(x, '#FFF3C4', (p) => p.arc(-R * 0.09, -R * 0.42, R * 0.1, 0, 7));
+    x.restore();
+  }
+  for (const [sx, sy] of [[0.09, 0.06], [0.91, 0.06], [0.09, 0.94], [0.91, 0.94]]) {
+    fill(x, '#8A8F96', (p) => p.arc(w * sx, h * sy, w * 0.018, 0, 7));
+    stroke(x, '#4A4D52', w * 0.006, (p) => { p.moveTo(w * sx - w * 0.012, h * sy); p.lineTo(w * sx + w * 0.012, h * sy); });
+  }
+  speckle(x, w, h, 900, ['rgba(150,110,60,0.5)', 'rgba(255,255,255,0.6)'], seed + 3, 0.8, 2.2, 0.22);
   const lines = String(text).toUpperCase().split('\n');
-  const fs = Math.round(w * (lines.length > 2 ? 0.105 : 0.13));
+  const fs = Math.round(w * (lines.length > 2 ? 0.125 : 0.15));
   x.fillStyle = ink; x.font = `900 ${fs}px Impact, "Arial Black", sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
   lines.forEach((ln, i) => x.fillText(ln, w / 2, h * 0.76 + (i - (lines.length - 1) / 2) * fs * 1.08, w * 0.86));
   grain(x, w, h, 6, seed);

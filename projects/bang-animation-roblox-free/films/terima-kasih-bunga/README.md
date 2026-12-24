@@ -12,8 +12,43 @@ Gemini free tier saja. Vertikal 9:16, target 60 detik, narasi Bahasa Indonesia, 
 <video controls width="270" src="https://raw.githubusercontent.com/luthfikreatv-cyber/luthfi-project/main/projects/bang-animation-roblox-free/films/terima-kasih-bunga/example/terima-kasih-bunga-berhasil.mp4"></video>
 
 Klik GIF preview di atas untuk membuka video penuhnya.
-Ini video preview hasil render CPU (360×640 di-upscale, tanpa motion blur/toy-realism penuh),
-**bukan** render final 1080×1920 30 fps. Render final hanya dibuat setelah preview disetujui user.
+Ini video preview hasil render CPU (450×800 di-upscale Lanczos ke 540×960, lapisan
+toy-realism cinematic aktif: relief normal map, refleksi langit, gloss plastik, depth of
+field, haze, plus GTAO ringan), **bukan** render final 1080×1920 30 fps.
+Render final hanya dibuat setelah preview disetujui user.
+
+## Peningkatan tekstur (2026-12-24)
+
+Atas permintaan user, detail tekstur yang digambar di kode diperkuat (tetap tanpa model
+gambar berbayar) dan lapisan toy-realism cinematic yang sebelumnya mati di preview
+(`look=flat`, AO 0) kini aktif:
+
+- **Generator tekstur baru** di `lib/codetex.js`: rumput berhelai (`grass`), tanah kering
+  retak berkerikil (`drySoil`), aspal beragregat (`asphalt`), paving batu (`paving`),
+  stucco sapuan trowel (`stucco`), kelopak berurat (`petal`), daun bertulang (`leaf`),
+  pusat bunga serbuk sari (`flowerCenter`), anyaman topi jerami (`straw`), dan karung
+  goni berjahitan (`burlap`). Semua seamless/tileable.
+- **Detail lama diperkuat:** bata berpori/bercak, siding berserat kayu + kepala paku,
+  genteng bergranula dan berbayang antarbaris, kain beranyaman (`weave`), pagar kayu
+  bertekstur, semak/pohon bertekstur daun, papan tanda berpiktogram bunga + teks lebih besar.
+- **Resolusi tekstur karakter naik:** outfit narator & Pak Tua 1536×1536, lengan/kaki
+  768×1536, wajah cell 768; kerumunan wajah cell 256, outfit 512, lengan/kaki 256×512.
+- **Cinematic diperkuat:** relief 1,5, refleksi lingkungan 0,6, gloss plastik 0,38,
+  haze/fog 0,004, anisotropy tekstur 16, GTAO blend 0,55 (8 sampel), MSAA 2.
+- **Render internal naik** dari 360×640 ke 450×800 (tetap step 3 = 10 fps, output
+  540×960 60,2 detik), encode x264 preset slow CRF 19 + unsharp ringan.
+  Audio soundtrack dan caption **tidak diubah sama sekali**.
+- Di CPU SwiftShader VM ini satu frame butuh ±4,5 detik, jadi preview penuh 602 frame
+  memakan waktu puluhan menit; render final 1080×1920 30 fps akan jauh lebih lama lagi
+  di CPU dan sebaiknya memakai GPU.
+
+Perbandingan sebelum/sesudah pada shot yang sama:
+
+| Sebelum | Sesudah |
+|---|---|
+| ![Aturan kota sebelum](preview/stills/before-aturan-kota.png) | ![Aturan kota sesudah](preview/stills/after-aturan-kota.png) |
+| ![Menanam malam sebelum](preview/stills/before-menanam-malam.png) | ![Menanam malam sesudah](preview/stills/after-menanam-malam.png) |
+| ![Taman sebelum](preview/stills/before-taman.png) | ![Taman sesudah](preview/stills/after-taman.png) |
 Video berhasil ini menggantikan versi gagal sebelumnya (yang prompt TTS-nya ikut terbaca);
 file video lama `example/terima-kasih-bunga.mp4` sudah dihapus dari branch `main` pada 2026-12-24
 agar tidak tertukar dengan versi gagal, riwayat commit lama tidak di-rewrite.
@@ -85,11 +120,12 @@ python make_words.py
 # 3. Soundtrack: narasi pitch-up + SFX sintetis, master -14 LUFS
 python ../../assets/scripts/soundtrack.py sound.json --out audio/soundtrack.wav
 
-# 4. Preview 540x960 (render CPU 360x640, step 3 frame = 10 fps)
+# 4. Preview 540x960 (render CPU 450x800 cinematic+GTAO, step 3 frame = 10 fps;
+#    butuh node + puppeteer-core, lihat render_puppeteer.mjs)
 python preview_render.py --step 3
 ```
 
-Kebutuhan: Python 3 + numpy, ffmpeg, Chrome/Edge/Chromium. Render final 1080×1920 memakai
+Kebutuhan: Python 3 + numpy, ffmpeg, Node + puppeteer-core, Chrome/Edge/Chromium. Render final 1080×1920 memakai
 `../../assets/scripts/render.py` setelah preview disetujui; di CPU tanpa GPU prosesnya jauh lebih lama.
 
 ## Berkas
@@ -105,7 +141,10 @@ Kebutuhan: Python 3 + numpy, ffmpeg, Chrome/Edge/Chromium. Render final 1080×19
 - `three/scene.js` — scene three.js film ini.
 - `sound.json` — konfigurasi soundtrack (tempo, pitch, 37 SFX).
 - `captions.json` — caption pop chunk 3 kata, kata kunci kuning.
-- `preview/` — video preview + stills untuk persetujuan user.
+- `preview/` — video preview + stills untuk persetujuan user (termasuk still
+  perbandingan `before-*`/`after-*` peningkatan tekstur).
+- `render_puppeteer.mjs` — export frame headless Chromium via Puppeteer pipe transport
+  (browser sandbox tidak punya jaringan, jadi localhost tidak bisa dipakai).
 
 ## Catatan jujur
 

@@ -19,9 +19,9 @@ const AV = createAvatarKit(E);
 const B = createBuildings(E);
 
 // ---------------------------------------------------------------- set: jalan perumahan
-box('ground', [34, 34, 0.2], [0, 8, -0.1], mat('grass', { color: '#7FBF5A', rough: 0.95 }), 0);
-box('street', [34, 3.4, 0.02], [0, 0.6, 0.01], mat('asphalt', { color: '#5E6068', rough: 0.95 }), 0);
-box('sidewalk', [34, 1.1, 0.04], [0, 2.85, 0.02], mat('paving', { map: CT.tiles({ base: '#D8CDBA', grout: '#B9AC97', n: 4 }), tile: 0.6 }), 0);
+box('ground', [34, 34, 0.2], [0, 8, -0.1], mat('grass', { map: CT.grass({ base: '#7FBF5A' }), tile: 0.42, rough: 0.98 }), 0);
+box('street', [34, 3.4, 0.02], [0, 0.6, 0.01], mat('asphalt', { map: CT.asphalt({ base: '#5E6068' }), tile: 0.55, rough: 0.97 }), 0);
+box('sidewalk', [34, 1.1, 0.04], [0, 2.85, 0.02], mat('paving', { map: CT.paving({ base: '#D8CDBA', grout: '#A99B83', n: 4 }), tile: 0.75, rough: 0.92 }), 0);
 for (let x = -14; x <= 14; x += 2.4) box('dash' + x, [1.1, 0.14, 0.015], [x, 0.6, 0.03], mat('dash', { color: '#F7E7A0', rough: 0.8 }), 0);
 
 const HOUSES = [
@@ -37,7 +37,7 @@ for (const h of HOUSES) {
             door: { x: 0.55, color: h.door }, windows: { x: [-0.85, 0.85] },
             porch: h.porch ? { depth: 1.0, w: 1.8 } : undefined });
   box('yard' + h.x, [3.1, 2.6, 0.05], [h.x, 5.6, 0.025],
-      h.pakTua ? mat('dry', { color: '#B08A5A', rough: 1 }) : mat('yardgrass', { color: '#69B04C', rough: 0.95 }), 0.01);
+      h.pakTua ? mat('dry', { map: CT.drySoil({ base: '#B08A5A' }), tile: 0.85, rough: 1 }) : mat('yardgrass', { map: CT.grass({ base: '#69B04C', seed: 58 }), tile: 0.8, rough: 0.98 }), 0.01);
   B.fence({ from: [h.x - 1.55, 4.25], to: [h.x + 1.55, 4.25], h: 0.55, color: h.pakTua ? '#9A7B5A' : '#F4F1EA' });
 }
 B.dress({ area: [-13, 11, 13, 14], items: { tree: 7, pine: 3 }, seed: 8, minGap: 1.8 });
@@ -51,10 +51,10 @@ panel('rule', CT.sign({ number: '', text: 'TERIMA\nKASIH =\nBUNGA', icon: 'none'
 
 // ---------------------------------------------------------------- bunga (pop per frame lahir)
 const PETALS = ['#FF6B9D', '#FFD93D', '#FF8C42', '#C77DFF', '#FF5D5D', '#FFFFFF', '#6BCBFF'];
-const stemM = mat('stem', { color: '#3E8E3E', rough: 0.8 });
-const leafM = mat('leaf', { color: '#57A64B', rough: 0.8 });
-const centerM = mat('center', { color: '#FFB703', rough: 0.6 });
-const petalM = PETALS.map((c, i) => mat('petal' + i, { color: c, rough: 0.55 }));
+const stemM = mat('stem', { map: CT.leaf({ color: '#3E8E3E', seed: 68 }), tile: 3, rough: 0.85 });
+const leafM = mat('leaf', { map: CT.leaf({ color: '#57A64B' }), rough: 0.85 });
+const centerM = mat('center', { map: CT.flowerCenter({ color: '#FFB703' }), rough: 0.75 });
+const petalM = PETALS.map((c, i) => mat('petal' + i, { map: CT.petal({ color: c, seed: 70 + i }), rough: 0.6 }));
 const flowers = [];
 const rng = CT.rng(42);
 function flower(x, y, birth, big = 1) {
@@ -88,22 +88,22 @@ for (let i = 0; i < 30; i++) flower(5.2 + rng() * 4.4, 3.1 + rng() * 1.0, 1500 +
 
 // ---------------------------------------------------------------- cast
 const NARRATOR = AV.buildAvatar('Narator', {
-  outfit: { front: CT.hoodieFront({ color: '#12808A', badge: 'star', badgeColor: '#FFD93D' }),
-            back: CT.hoodieBack({ color: '#12808A' }), sleeve: CT.sleeve({ color: '#12808A' }),
-            leg: CT.jeansSneakers({ denim: '#3A4A7A', stripe: '#FFD93D' }) },
-  faces: CT.faceSheet({ freckles: true, blush: true, eyes: 'round' }),
+  outfit: { front: CT.hoodieFront({ color: '#12808A', badge: 'star', badgeColor: '#FFD93D', size: 1536 }),
+            back: CT.hoodieBack({ color: '#12808A', size: 1536 }), sleeve: CT.sleeve({ color: '#12808A', w: 768, h: 1536 }),
+            leg: CT.jeansSneakers({ denim: '#3A4A7A', stripe: '#FFD93D', w: 768, h: 1536 }) },
+  faces: CT.faceSheet({ freckles: true, blush: true, eyes: 'round', cell: 768 }),
   skin: '#C68642', hair: { color: '#1E1A17', cap: 0.45, back: 'short', fringe: 'curtain', top: 'curly', volume: 1.15 },
   scale: 0.92, seed: 5,
 });
 const PAKTUA = AV.buildAvatar('PakTua', {
-  outfit: { front: CT.tshirt({ color: '#7A6A53', graphic: 'none' }), back: CT.tshirt({ color: '#7A6A53', graphic: 'none' }),
-            sleeve: CT.sleeve({ color: '#7A6A53' }), leg: CT.jeansSneakers({ denim: '#5A4A38', stripe: '#8A7A63' }) },
-  faces: CT.faceSheet({ glasses: 'round', mustache: 'bushy', wrinkles: true, brows: 'thick', eyes: 'narrow' }),
+  outfit: { front: CT.tshirt({ color: '#7A6A53', graphic: 'none', w: 1536, h: 1536 }), back: CT.tshirt({ color: '#7A6A53', graphic: 'none', w: 1536, h: 1536 }),
+            sleeve: CT.sleeve({ color: '#7A6A53', w: 768, h: 1536 }), leg: CT.jeansSneakers({ denim: '#5A4A38', stripe: '#8A7A63', w: 768, h: 1536 }) },
+  faces: CT.faceSheet({ glasses: 'round', mustache: 'bushy', wrinkles: true, brows: 'thick', eyes: 'narrow', cell: 768 }),
   skin: '#E0AC82', hair: { color: '#EDEDED', cap: 0.3, back: 'neck', sides: 'long', fringe: 'none', top: 'flat' },
   scale: 1.08, seed: 9,
 });
 {
-  const hatM = mat('hat', { color: '#D9B36A', rough: 0.85 });
+  const hatM = mat('hat', { map: CT.straw({ color: '#D9B36A' }), rough: 0.9 });
   const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.03, 24).rotateX(PI / 2), hatM);
   brim.position.z = 0.30; brim.castShadow = true; PAKTUA.neck.add(brim);
   const dome = new THREE.Mesh(new THREE.SphereGeometry(0.17, 18, 12), hatM);
@@ -112,13 +112,13 @@ const PAKTUA = AV.buildAvatar('PakTua', {
 const shovel = new THREE.Group();
 {
   const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.95, 8).rotateX(PI / 2),
-                                mat('shovelwood', { color: '#A9743F', rough: 0.7 }));
+                                mat('shovelwood', { map: CT.woodPlanks({ light: '#C08A4E', dark: '#8A5A2E', rows: 5 }), tile: 2, rough: 0.8 }));
   handle.position.z = 0.55; shovel.add(handle);
   const blade = box('blade', [0.2, 0.04, 0.3], [0, 0, 0], mat('blade', { color: '#9AA5B1', rough: 0.35 }), 0.02);
   E.SET.remove(blade); blade.position.z = 0.08; shovel.add(blade);
   shovel.visible = false; E.SET.add(shovel);
 }
-const sack = box('sack', [0.42, 0.34, 0.55], [0, 0, -5], mat('sack', { color: '#B99B6B', rough: 0.95 }), 0.09);
+const sack = box('sack', [0.42, 0.34, 0.55], [0, 0, -5], mat('sack', { map: CT.burlap({ color: '#B99B6B' }), tile: 1.6, rough: 0.98 }), 0.09);
 sack.visible = false;
 
 const crowd = createCrowd(E, AV, { count: 22, area: [-6.5, -0.6, 3.2, 2.0], seed: 11, minGap: 0.8,
@@ -272,7 +272,7 @@ function setFrame(f) {
   }
   cam(f);
 }
-createCinematic(E, { sky });
+createCinematic(E, { sky, relief: 1.5, env: 0.6, plastic: 0.38, fog: 0.004 });
 E.start({
   first: 1, last: 1804, label: 'Terima Kasih Menumbuhkan Bunga', setFrame,
   chapters: [

@@ -1,4 +1,4 @@
-// crowd.js: a town full of extras. Outfits are code-drawn in a few small variants shared by everyone (cheap on the
+// crowd.js: a town full of extras. Outfits are code-drawn in a few shared variants shared by everyone (cheap on the
 // GPU), placement is seeded, and the crowd animates itself: idle sway, heads turning together toward a point,
 // a surprised jump, cheering. Use it for "everyone in this town..." shots and for crowd reactions.
 //
@@ -37,13 +37,13 @@ export function createCrowd(E, AV, o = {}) {
   const { count = 20, area = [-3, 1, 3, 4], seed = 5, variants = 8, faceToward = null, avoid = [], minGap = 0.55 } = o;
   const r = CT.rng(seed);
   const pick = (a) => a[Math.floor(r() * a.length)];
-  const faces = Array.from({ length: 6 }, (_, i) => CT.faceSheet({ cell: 128, ...randomFace(r, { adult: i >= 3 }) }));   // small: extras are never in close-up
+  const faces = Array.from({ length: 6 }, (_, i) => CT.faceSheet({ cell: 256, ...randomFace(r, { adult: i >= 3 }) }));   // extras often fill the foreground in town shots
   const outfits = Array.from({ length: variants }, (_, i) => {
     const top = TOPS[(i * 3 + Math.floor(r() * 3)) % TOPS.length], hoodie = r() < 0.5;
     const badge = pick(['none', 'none', 'none', 'star', 'heart', 'paw', 'smile']);   // mostly plain, a few patches
-    const front = hoodie ? CT.hoodieFront({ color: top, size: 256, badge }) : CT.tshirt({ color: top, w: 256, h: 256, graphic: r() < 0.25 ? 'star' : 'none' });
-    return { front, back: hoodie ? CT.hoodieBack({ color: top, size: 256 }) : CT.tshirt({ color: top, w: 256, h: 256, graphic: 'none' }),
-             sleeve: CT.sleeve({ color: top, w: 128, h: 256 }), leg: CT.jeansSneakers({ denim: pick(DENIM), stripe: pick(TOPS), w: 128, h: 256 }) };
+    const front = hoodie ? CT.hoodieFront({ color: top, size: 512, badge }) : CT.tshirt({ color: top, w: 512, h: 512, graphic: r() < 0.25 ? 'star' : 'none' });
+    return { front, back: hoodie ? CT.hoodieBack({ color: top, size: 512 }) : CT.tshirt({ color: top, w: 512, h: 512, graphic: 'none' }),
+             sleeve: CT.sleeve({ color: top, w: 256, h: 512 }), leg: CT.jeansSneakers({ denim: pick(DENIM), stripe: pick(TOPS), w: 256, h: 512 }) };
   });
   const people = [];
   let tries = 0;

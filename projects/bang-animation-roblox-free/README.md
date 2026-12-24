@@ -79,6 +79,12 @@ narasi Bahasa Indonesia). Video contoh dan dokumentasi produksinya ada di
 <video controls width="270" src="https://raw.githubusercontent.com/luthfikreatv-cyber/luthfi-project/main/projects/bang-animation-roblox-free/films/terima-kasih-bunga/example/terima-kasih-bunga-berhasil.mp4"></video>
 
 Klik GIF preview di atas untuk membuka video penuhnya.
+Pada 2026-12-24 tekstur film contoh ini ditingkatkan atas permintaan user: generator
+tekstur kode baru (rumput, tanah kering, aspal, paving, stucco, kelopak/daun, topi
+jerami, karung goni), resolusi tekstur karakter naik, dan lapisan toy-realism cinematic
+(relief, refleksi langit, gloss, depth of field, haze) + GTAO ringan kini aktif di
+preview (render internal 450×800 → 540×960 10 fps, audio/caption tidak diubah).
+Detail dan still perbandingan sebelum/sesudah ada di README film tersebut.
 
 Catatan penting dari produksi film ini: Gemini 3.8 TTS membaca teks secara verbatim, jadi
 prompt/instruksi gaya tidak boleh ikut terkirim — narasi final film contoh ini digenerate

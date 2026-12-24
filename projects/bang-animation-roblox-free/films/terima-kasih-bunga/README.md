@@ -17,6 +17,10 @@ toy-realism cinematic aktif: relief normal map, refleksi langit, gloss plastik, 
 field, haze, plus GTAO ringan), **bukan** render final 1080×1920 30 fps.
 Render final hanya dibuat setelah preview disetujui user.
 
+Video berhasil ini menggantikan versi gagal sebelumnya (yang prompt TTS-nya ikut terbaca);
+file video lama `example/terima-kasih-bunga.mp4` sudah dihapus dari branch `main` pada 2026-12-24
+agar tidak tertukar dengan versi gagal, riwayat commit lama tidak di-rewrite.
+
 ## Peningkatan tekstur (2026-12-24)
 
 Atas permintaan user, detail tekstur yang digambar di kode diperkuat (tetap tanpa model
@@ -49,9 +53,6 @@ Perbandingan sebelum/sesudah pada shot yang sama:
 | ![Aturan kota sebelum](preview/stills/before-aturan-kota.png) | ![Aturan kota sesudah](preview/stills/after-aturan-kota.png) |
 | ![Menanam malam sebelum](preview/stills/before-menanam-malam.png) | ![Menanam malam sesudah](preview/stills/after-menanam-malam.png) |
 | ![Taman sebelum](preview/stills/before-taman.png) | ![Taman sesudah](preview/stills/after-taman.png) |
-Video berhasil ini menggantikan versi gagal sebelumnya (yang prompt TTS-nya ikut terbaca);
-file video lama `example/terima-kasih-bunga.mp4` sudah dihapus dari branch `main` pada 2026-12-24
-agar tidak tertukar dengan versi gagal, riwayat commit lama tidak di-rewrite.
 
 ## Sinopsis
 

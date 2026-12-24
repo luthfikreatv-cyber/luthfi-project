@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+# render output if you test inside the skill folder
+assets/starter/frames/
+render/
+*.mp4

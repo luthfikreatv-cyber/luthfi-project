@@ -2,10 +2,12 @@
 
 Repositori publik untuk project-project yang dikerjakan dan diselesaikan oleh Luthfi bersama Muse.
 
-## Isi repositori
+## Project
 
-Project yang sudah dikerjakan akan ditambahkan ke repositori ini, lengkap dengan dokumentasi cara menjalankan dan hasilnya.
+| Project | Deskripsi |
+|---|---|
+| [bang-animation-roblox-free](projects/bang-animation-roblox-free/) | Animasi 3D kids shorts gaya blocky avatar di three.js, dirombak dari [bangtutorial/bang-animation-roblox](https://github.com/bangtutorial/bang-animation-roblox) (MIT) agar Muse menjadi eksekutornya dan semua model AI yang dipakai adalah Gemini free tier. |
 
 ## Status
 
-Repositori baru dibuat pada 24 Desember 2026 dan siap diisi project pertama.
+Project pertama ditambahkan pada 24 Desember 2026.

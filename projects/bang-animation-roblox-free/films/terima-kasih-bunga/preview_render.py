@@ -22,7 +22,7 @@ SCRIPTS = os.path.normpath(os.path.join(HERE, "..", "..", "assets", "scripts"))
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--frames", default="1-1804")
-    ap.add_argument("--browser", default=os.environ.get("CHROME", "chromium"))
+    ap.add_argument("--browser", default=os.environ.get("CHROME") or os.environ.get("PUPPETEER_EXECUTABLE_PATH", "chromium"))
     ap.add_argument("--port", type=int, default=8819)
     ap.add_argument("--width", type=int, default=360)
     ap.add_argument("--height", type=int, default=640)
@@ -43,7 +43,7 @@ def main():
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     url = (f"http://127.0.0.1:{a.port}/three/index.html?scene=scene.js&export={a.frames}"
            f"&w={a.width}&h={a.height}&ao=0&mb=1&look=flat&step={a.step}")
-    profile = tempfile.mkdtemp(prefix="preview-profile-")
+    profile = tempfile.mkdtemp(prefix="preview-profile-", dir=os.path.expanduser("~/workspace"))  # sandbox browser hanya bisa membaca profil di workspace
     flags = ["--headless=new", "--no-sandbox", "--disable-dev-shm-usage", f"--user-data-dir={profile}",
              "--no-first-run", "--disable-extensions", "--mute-audio", "--hide-scrollbars",
              f"--window-size={a.width},{a.height}", "--disable-gpu", "--use-angle=swiftshader",

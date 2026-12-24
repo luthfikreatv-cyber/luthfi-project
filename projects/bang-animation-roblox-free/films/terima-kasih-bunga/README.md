@@ -1,34 +1,103 @@
 # Di Kota Ini, Terima Kasih Menumbuhkan Bunga
 
-Film pertama `bang-animation-roblox-free`, dibuat Muse sebagai eksekutor dengan model Gemini free tier saja.
-Vertikal 9:16, 30 fps, target 60 detik, narasi Bahasa Indonesia, caption pop 2-3 kata.
+Film contoh (*example video*) pertama dari skill
+[`bang-animation-roblox-free`](../../README.md), dibuat Muse sebagai eksekutor dengan model
+Gemini free tier saja. Vertikal 9:16, target 60 detik, narasi Bahasa Indonesia, caption pop 2-3 kata.
 
-## Cerita
+**Video contoh:** [`example/terima-kasih-bunga.mp4`](example/terima-kasih-bunga.mp4)
+— 540×960, 10 fps, 60,2 detik, caption pop terbakar, soundtrack AAC.
+Ini video preview hasil render CPU (360×640 di-upscale, tanpa motion blur/toy-realism penuh),
+**bukan** render final 1080×1920 30 fps. Render final hanya dibuat setelah preview disetujui user.
+
+## Sinopsis
 
 Di kota ini, setiap kali seseorang bilang terima kasih, bunga tumbuh di depan rumahnya. Hanya halaman
-Pak Tua yang gersang. Ternyata bunga-bunga itu tidak pernah tumbuh sendiri: setiap malam Pak Tua
-menanamnya untuk orang yang ia dengar berterima kasih, tapi tidak pernah untuk dirinya sendiri karena
-tak ada yang berterima kasih kepadanya. Seluruh kota lalu mengantre berterima kasih, halamannya jadi
-taman terbesar di kota, dan setiap musim semi seluruh kota bersin bersamaan.
+Pak Tua yang gersang, dan semua orang menyebutnya orang paling tidak tahu terima kasih. Ternyata
+bunga-bunga itu tidak pernah tumbuh sendiri: setiap malam Pak Tua menanamnya untuk orang yang ia
+dengar berterima kasih, tapi tidak pernah untuk dirinya sendiri karena tak ada yang berterima kasih
+kepadanya. Seluruh kota lalu mengantre berterima kasih di depan rumahnya, halamannya jadi taman
+terbesar di kota, dan setiap musim semi seluruh kota bersin bersamaan.
+
+## Alur produksi dengan skill ini
+
+1. User memberi cerita/tema + durasi (di sini: alur cerita dari user, 60 detik, 9:16).
+2. Muse mengirim sinopsis 9 beats + script voice-over → **user menyetujui** (gerbang 1).
+3. Muse membuat narasi dengan TTS gratis, mengambil word timings, lalu membangun scene three.js
+   (14 shot terkunci word timings), SFX sintetis, dan caption.
+4. Muse mengirim video preview → **user menyetujui** atau minta perbaikan (gerbang 2).
+5. Setelah preview disetujui, Muse me-render MP4 final 1080×1920 30 fps.
+
+## Stack model gratis yang dipakai
+
+| Peran | Model (free tier) | Catatan |
+|---|---|---|
+| Script | Muse + `gemini-3.5-flash-lite` (tes jalur) | Script final 133 kata disetujui user |
+| Narasi (TTS) | `gemini-3.8-flash-tts`, suara Puck | 51,28 detik; di mix tempo 0,856 + pitch +4 semitone agar film ±60 detik dan terdengar narator anak |
+| Transkripsi | `gemini-transcribe-1` | Untuk verifikasi isi audio; timing kata masih estimasi (lihat catatan) |
+| Gambar/tekstur | — (digambar di kode) | Model gambar berbayar dikeluarkan dari alur |
+| Musik/SFX | Sintetis (numpy) | 37 SFX, master −14 LUFS / −1,5 dBTP |
+
+## Perbaikan TTS: prompt tidak boleh masuk ke audio
+
+Pada preview pertama, prompt/instruksi gaya TTS ikut terbaca dengan suara di awal narasi.
+Penyebabnya: helper TTS menambahkan instruksi gaya di depan teks narasi, padahal
+**Gemini 3.8 TTS membaca field teks secara verbatim** — semua yang ada di teks akan diucapkan.
+
+Cara mencegahnya (sudah diterapkan di helper dan script project):
+
+- Teks yang dikirim ke TTS **hanya** kata-kata yang harus diucapkan, tanpa prompt/instruksi apa pun.
+- Gaya penyampaian (ceria, cepat, dsb.) dikirim terpisah sebagai anotasi `speech_metadata`
+  lewat Interactions API (`POST /v1beta/interactions`), sesuai
+  [dokumentasi resmi Gemini TTS](https://aistudio.google.com/docs/speech-generation).
+  Tidak ada jalur `systemInstruction` untuk gaya di Gemini 3.8 TTS.
+- Setelah generate, **verifikasi audio dengan transkripsi** sebelum di-mix/render: transkrip harus
+  mulai dari kata pertama script. Narasi film ini terverifikasi mulai dengan
+  *"Di kota ini, setiap kali kamu bilang terima kasih, bunga tumbuh di depan rumahmu…"*
+  tanpa instruksi apa pun.
+
+## Cara mereproduksi
+
+Lewat Muse: minta film dengan skill `bang-animation-roblox-free`, Muse menjalankan alurnya.
+
+Lokal (butuh `GEMINI_API_KEY` free tier dari <https://aistudio.google.com/apikey>):
+
+```bash
+cd projects/bang-animation-roblox-free/films/terima-kasih-bunga
+
+# 1. Narasi TTS gratis (teks saja, tanpa prompt gaya di dalam teks)
+python ../../assets/scripts/gemini_free.py tts \
+  --text-file narration.txt --voice Puck --out audio/narration.wav
+
+# 2. Word timings (estimasi proporsional; lihat make_words.py)
+python make_words.py
+
+# 3. Soundtrack: narasi pitch-up + SFX sintetis, master -14 LUFS
+python ../../assets/scripts/soundtrack.py sound.json --out audio/soundtrack.wav
+
+# 4. Preview 540x960 (render CPU 360x640, step 3 frame = 10 fps)
+python preview_render.py --step 3
+```
+
+Kebutuhan: Python 3 + numpy, ffmpeg, Chrome/Edge/Chromium. Render final 1080×1920 memakai
+`../../assets/scripts/render.py` setelah preview disetujui; di CPU tanpa GPU prosesnya jauh lebih lama.
 
 ## Berkas
 
 - `narration.txt` — script voice-over final (133 kata), disetujui user 2026-12-24.
-- `audio/narration.wav` — narasi TTS `gemini-3.8-flash-tts` (free tier), suara Puck, 67,34 detik;
-  di mix dipercepat tempo 1,12 dan pitch +4 semitone sehingga film ±60,1 detik.
+- `example/terima-kasih-bunga.mp4` — video contoh hasil skill ini (preview 540×960, 10 fps, 60,2 detik).
+- `audio/narration.wav` / `audio/soundtrack.wav` — narasi TTS dan soundtrack final mix
+  (file audio besar tidak di-commit ke GitHub).
 - `audio/words.json` — word timings **estimasi** proporsional di atas segmen bicara hasil
-  `ffmpeg silencedetect` (lihat `make_words.py`). Model transkripsi gratis
-  (`gemini-transcribe-1`, `gemini-3.5-transcribe`) mengembalikan teks polos tanpa timing, jadi
-  timing kata belum presisi per kata; shot dan caption terkunci ke estimasi ini.
+  `ffmpeg silencedetect` (lihat `make_words.py`). Model transkripsi gratis mengembalikan teks
+  polos tanpa timing kata, jadi sinkron caption/shot per kata belum presisi.
 - `shots.json` — 14 shot terkunci ke word timings.
-- `three/scene.js` — scene three.js film ini (salinan `assets/starter` + scene baru).
-- `sound.json` / `audio/soundtrack.wav` — narasi pitch-up + 37 SFX sintetis, master -14 LUFS.
+- `three/scene.js` — scene three.js film ini.
+- `sound.json` — konfigurasi soundtrack (tempo, pitch, 37 SFX).
 - `captions.json` — caption pop chunk 3 kata, kata kunci kuning.
-- `preview/` — video preview resolusi rendah + stills untuk persetujuan user (gerbang 2).
-  MP4 final 1080x1920 hanya di-render setelah preview disetujui.
+- `preview/` — video preview + stills untuk persetujuan user.
 
 ## Catatan jujur
 
-- Suara narasi dan SFX belum didengar manusia; penilaian akhir ada di preview.
+- Video contoh adalah preview CPU 540×960 10 fps, bukan render final 1080×1920 30 fps.
 - Word timings estimasi, bukan hasil transkripsi bertiming.
-- Render preview memakai Chromium headless CPU (SwiftShader) di VM Muse, bukan GPU.
+- Suara narasi dan SFX belum didengar manusia selain user saat menonton preview.

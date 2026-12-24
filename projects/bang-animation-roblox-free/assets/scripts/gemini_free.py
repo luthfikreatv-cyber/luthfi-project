@@ -88,6 +88,10 @@ def cmd_script(args):
 
 
 def cmd_tts(args):
+    # PERINGATAN: Gemini 3.8 TTS membaca field teks verbatim. Jangan pernah
+    # menambahkan instruksi gaya/prompt ke teks narasi, karena akan ikut
+    # terbaca dengan suara (terjadi 2026-12-24). Gaya penyampaian hanya lewat
+    # anotasi speech_metadata di Interactions API, bukan di dalam teks.
     text = Path(args.text_file).read_text(encoding="utf-8") if args.text_file else args.text
     if not text or not text.strip():
         sys.exit("Teks narasi kosong. Pakai --text atau --text-file.")

@@ -6,7 +6,7 @@ import json, re, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
-TEMPO = 1.12
+TEMPO = 0.856
 
 def main():
     audio = HERE / "audio/narration.wav"
@@ -45,7 +45,7 @@ def main():
         out.append({"w": w, "s": round(abs_time(acc)/TEMPO,3),
                     "e": round(abs_time(acc+span)/TEMPO,3)})
         acc += span
-    (HERE/"audio/words.json").write_text(json.dumps({"words": out, "note": "estimasi proporsional di atas segmen bicara silencedetect, tempo 1.12; model transkripsi gratis memberi teks polos tanpa timing"},indent=2,ensure_ascii=False),encoding="utf-8")
+    (HERE/"audio/words.json").write_text(json.dumps({"words": out, "note": "estimasi proporsional di atas segmen bicara silencedetect, tempo 0.856; model transkripsi gratis memberi teks polos tanpa timing"},indent=2,ensure_ascii=False),encoding="utf-8")
     print(f"{len(out)} kata, durasi asli {dur:.2f}s, tempo {TEMPO}, film {dur/TEMPO:.2f}s")
     for w in out[::16]: print(w)
 

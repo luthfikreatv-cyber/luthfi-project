@@ -1,0 +1,120 @@
+{
+ "title": "Di Kota Ini, Terima Kasih Menumbuhkan Bunga",
+ "fps": 30,
+ "vo": "audio/narration.wav",
+ "note": "frame 1 = 0.00 s; shot starts locked to estimated word starts in audio/words.json",
+ "shots": [
+  {
+   "id": "S01",
+   "f0": 1,
+   "f1": 146,
+   "vo": "Di kota ini, setiap kali kamu bilang terima kasih, bunga tumbuh di depan rumahmu.",
+   "action": "aerial jalan perumahan, bunga pop di halaman",
+   "title": "Aturan kota"
+  },
+  {
+   "id": "S02",
+   "f0": 147,
+   "f1": 244,
+   "vo": "Rumah paling berbunga? Rumah orang paling sopan.",
+   "action": "tracking montase rumah penuh bunga",
+   "title": "Rumah paling berbunga"
+  },
+  {
+   "id": "S03",
+   "f0": 245,
+   "f1": 349,
+   "vo": "Kecuali halaman Pak Tua di ujung jalan. Gersang. Kosong.",
+   "action": "halaman tanah kering, Pak Tua menunduk",
+   "title": "Halaman Pak Tua"
+  },
+  {
+   "id": "S04",
+   "f0": 350,
+   "f1": 485,
+   "vo": "Semua orang bilang dia orang paling tidak tahu terima kasih.",
+   "action": "kerumunan menunjuk dan tertawa",
+   "title": "Dicemooh warga"
+  },
+  {
+   "id": "S05",
+   "f0": 486,
+   "f1": 561,
+   "vo": "Suatu malam, aku tidak bisa tidur.",
+   "action": "malam, narator mengantuk di jalan sepi",
+   "title": "Tidak bisa tidur"
+  },
+  {
+   "id": "S06",
+   "f0": 562,
+   "f1": 743,
+   "vo": "Lalu kulihat Pak Tua mengendap-endap, membawa sekop dan sekarung bibit.",
+   "action": "Pak Tua menyusuri halaman malam hari",
+   "title": "Mengendap-endap"
+  },
+  {
+   "id": "S07",
+   "f0": 744,
+   "f1": 846,
+   "vo": "Ternyata, bunga itu tidak pernah tumbuh sendiri.",
+   "action": "close-up Pak Tua menanam bibit",
+   "title": "Twist: dia yang menanam"
+  },
+  {
+   "id": "S08",
+   "f0": 847,
+   "f1": 1056,
+   "vo": "Setiap malam, Pak Tua menanamnya di depan rumah siapa pun yang dia dengar bilang terima kasih hari itu.",
+   "action": "montase menanam di beberapa rumah",
+   "title": "Setiap malam"
+  },
+  {
+   "id": "S09",
+   "f0": 1057,
+   "f1": 1120,
+   "vo": "Satu bunga, satu terima kasih.",
+   "action": "close-up satu bunga pop",
+   "title": "Satu bunga, satu terima kasih"
+  },
+  {
+   "id": "S10",
+   "f0": 1121,
+   "f1": 1340,
+   "vo": "Tapi dia tidak pernah menanam untuk dirinya sendiri. Karena tidak ada yang pernah berterima kasih kepadanya.",
+   "action": "halaman sendiri kosong, Pak Tua sedih",
+   "title": "Untuk dirinya: kosong"
+  },
+  {
+   "id": "S11",
+   "f0": 1341,
+   "f1": 1476,
+   "vo": "Besoknya, seluruh kota mengantre di depan rumahnya.",
+   "action": "pagi, antrean warga",
+   "title": "Antrean pagi"
+  },
+  {
+   "id": "S12",
+   "f0": 1477,
+   "f1": 1570,
+   "vo": "Terima kasih, Pak Tua! Terima kasih! Terima kasih!",
+   "action": "warga bersorak, bunga pop di halaman Pak Tua",
+   "title": "Terima kasih, Pak Tua!"
+  },
+  {
+   "id": "S13",
+   "f0": 1571,
+   "f1": 1680,
+   "vo": "Sekarang halamannya jadi taman terbesar di kota.",
+   "action": "aerial taman bunga terbesar",
+   "title": "Taman terbesar"
+  },
+  {
+   "id": "S14",
+   "f0": 1681,
+   "f1": 1804,
+   "vo": "Dan setiap musim semi, seluruh kota bersin bersamaan. Hachoo!",
+   "action": "semua melompat bersin, kartu akhir",
+   "title": "Bersin bersamaan"
+  }
+ ]
+}

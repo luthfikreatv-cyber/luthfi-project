@@ -1,0 +1,20 @@
+{
+ "words": "audio/words.json",
+ "script": "narration.txt",
+ "keys": [
+  "TERIMA",
+  "KASIH",
+  "BUNGA",
+  "GERSANG",
+  "SEKOP",
+  "BIBIT",
+  "TAMAN",
+  "BERSIN",
+  "HACHOO"
+ ],
+ "y": 1240,
+ "size": 160,
+ "chunk": 3,
+ "safe": 0.15,
+ "font": "Bangers"
+}

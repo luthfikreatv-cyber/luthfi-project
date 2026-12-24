@@ -4,10 +4,13 @@ Film contoh (*example video*) pertama dari skill
 [`bang-animation-roblox-free`](../../README.md), dibuat Muse sebagai eksekutor dengan model
 Gemini free tier saja. Vertikal 9:16, target 60 detik, narasi Bahasa Indonesia, caption pop 2-3 kata.
 
-**Video contoh:** [`example/terima-kasih-bunga.mp4`](example/terima-kasih-bunga.mp4)
+**Video contoh:** [`example/terima-kasih-bunga-berhasil.mp4`](example/terima-kasih-bunga-berhasil.mp4)
 — 540×960, 10 fps, 60,2 detik, caption pop terbakar, soundtrack AAC.
 Ini video preview hasil render CPU (360×640 di-upscale, tanpa motion blur/toy-realism penuh),
 **bukan** render final 1080×1920 30 fps. Render final hanya dibuat setelah preview disetujui user.
+Video berhasil ini menggantikan versi gagal sebelumnya (yang prompt TTS-nya ikut terbaca);
+file video lama `example/terima-kasih-bunga.mp4` sudah dihapus dari branch `main` pada 2026-12-24
+agar tidak tertukar dengan versi gagal, riwayat commit lama tidak di-rewrite.
 
 ## Sinopsis
 
@@ -86,7 +89,7 @@ Kebutuhan: Python 3 + numpy, ffmpeg, Chrome/Edge/Chromium. Render final 1080×19
 ## Berkas
 
 - `narration.txt` — script voice-over final (133 kata), disetujui user 2026-12-24.
-- `example/terima-kasih-bunga.mp4` — video contoh hasil skill ini (preview 540×960, 10 fps, 60,2 detik).
+- `example/terima-kasih-bunga-berhasil.mp4` — video contoh hasil skill ini (preview 540×960, 10 fps, 60,2 detik).
 - `audio/narration.wav` / `audio/soundtrack.wav` — narasi TTS dan soundtrack final mix
   (file audio besar tidak di-commit ke GitHub).
 - `audio/words.json` — word timings **estimasi** proporsional di atas segmen bicara hasil

@@ -71,7 +71,7 @@ ffmpeg, Chrome/Edge/Chromium. GPU membuat render jauh lebih cepat; tanpa GPU oto
 Film pertama hasil skill ini: **"Di Kota Ini, Terima Kasih Menumbuhkan Bunga"** (60 detik, 9:16,
 narasi Bahasa Indonesia). Video contoh dan dokumentasi produksinya ada di
 [`films/terima-kasih-bunga/`](films/terima-kasih-bunga/), videonya di
-[`films/terima-kasih-bunga/example/terima-kasih-bunga.mp4`](films/terima-kasih-bunga/example/terima-kasih-bunga.mp4)
+[`films/terima-kasih-bunga/example/terima-kasih-bunga-berhasil.mp4`](films/terima-kasih-bunga/example/terima-kasih-bunga-berhasil.mp4)
 (preview 540×960, 10 fps; render final 1080×1920 setelah preview disetujui user).
 
 Catatan penting dari produksi film ini: Gemini 3.8 TTS membaca teks secara verbatim, jadi
